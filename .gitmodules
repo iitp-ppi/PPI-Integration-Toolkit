@@ -24,16 +24,16 @@
 	url = https://github.com/iitp-ppi/BindingRMSD.git
 [submodule "backbone/MiniWorld"]
 	path = backbone/MiniWorld
-	url = git@github.com:iitp-ppi/MiniWorld.git
+	url = https://github.com/iitp-ppi/MiniWorld.git
 [submodule "tool/SwinSite"]
 	path = tool/SwinSite
-	url = git@github.com:ding-oh/SwinSite.git
+	url = https://github.com/ding-oh/SwinSite.git
 [submodule "backbone/RoseTTAFold2"]
 	path = backbone/RoseTTAFold2
-	url = git@github.com:iitp-ppi/iitp-RF2.git
+	url = https://github.com/iitp-ppi/iitp-RF2.git
 [submodule "tool/AlphaSS"]
 	path = tool/AlphaSS
-	url = git@github.com:iitp-ppi/AlphaSS.git
+	url = https://github.com/iitp-ppi/AlphaSS.git
 [submodule "tool/MSA_search_pipeline"]
 	path = tool/MSA_search_pipeline
-	url = git@github.com:iitp-ppi/MSA_search_pipeline.git
+	url = https://github.com/iitp-ppi/MSA_search_pipeline.git
