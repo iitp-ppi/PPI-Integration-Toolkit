@@ -1,0 +1,1824 @@
+<!doctype html>
+<html class="no-js" lang="en" data-content_root="../../../">
+  <head><meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="index" title="Index" href="../../../genindex.html" /><link rel="search" title="Search" href="../../../search.html" /><link rel="next" title="nuri.core.geometry" href="nuri.core.geometry.html" /><link rel="prev" title="nuri" href="nuri.html" />
+
+    <!-- Generated with Sphinx 8.1.3 and Furo 2024.08.06 -->
+        <title>nuri.core - AI toolkits for prediction of structure-based protein interaction 0.0.3 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=8f2a1f02" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=354aac6f" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=302659d7" />
+    
+    
+
+
+<style>
+  body {
+    --color-code-background: #f8f8f8;
+  --color-code-foreground: black;
+  
+  }
+  @media not print {
+    body[data-theme="dark"] {
+      --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+    }
+    @media (prefers-color-scheme: dark) {
+      body:not([data-theme="light"]) {
+        --color-code-background: #202020;
+  --color-code-foreground: #d0d0d0;
+  
+      }
+    }
+  }
+</style></head>
+  <body>
+    
+    <script>
+      document.body.dataset.theme = localStorage.getItem("theme") || "auto";
+    </script>
+    
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display: none;">
+  <symbol id="svg-toc" viewBox="0 0 24 24">
+    <title>Contents</title>
+    <svg stroke="currentColor" fill="currentColor" stroke-width="0" viewBox="0 0 1024 1024">
+      <path d="M408 442h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8zm-8 204c0 4.4 3.6 8 8 8h480c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8H408c-4.4 0-8 3.6-8 8v56zm504-486H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zm0 632H120c-4.4 0-8 3.6-8 8v56c0 4.4 3.6 8 8 8h784c4.4 0 8-3.6 8-8v-56c0-4.4-3.6-8-8-8zM115.4 518.9L271.7 642c5.8 4.6 14.4.5 14.4-6.9V388.9c0-7.4-8.5-11.5-14.4-6.9L115.4 505.1a8.74 8.74 0 0 0 0 13.8z"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-menu" viewBox="0 0 24 24">
+    <title>Menu</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-menu">
+      <line x1="3" y1="12" x2="21" y2="12"></line>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <line x1="3" y1="18" x2="21" y2="18"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-arrow-right" viewBox="0 0 24 24">
+    <title>Expand</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather-chevron-right">
+      <polyline points="9 18 15 12 9 6"></polyline>
+    </svg>
+  </symbol>
+  <symbol id="svg-sun" viewBox="0 0 24 24">
+    <title>Light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="feather-sun">
+      <circle cx="12" cy="12" r="5"></circle>
+      <line x1="12" y1="1" x2="12" y2="3"></line>
+      <line x1="12" y1="21" x2="12" y2="23"></line>
+      <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+      <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+      <line x1="1" y1="12" x2="3" y2="12"></line>
+      <line x1="21" y1="12" x2="23" y2="12"></line>
+      <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+      <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon" viewBox="0 0 24 24">
+    <title>Dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-moon">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
+    </svg>
+  </symbol>
+  <symbol id="svg-sun-with-moon" viewBox="0 0 24 24">
+    <title>Auto light/dark, in light mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path style="opacity: 50%" d="M 5.411 14.504 C 5.471 14.504 5.532 14.504 5.591 14.504 C 3.639 16.319 4.383 19.569 6.931 20.352 C 7.693 20.586 8.512 20.551 9.25 20.252 C 8.023 23.207 4.056 23.725 2.11 21.184 C 0.166 18.642 1.702 14.949 4.874 14.536 C 5.051 14.512 5.231 14.5 5.411 14.5 L 5.411 14.504 Z"/>
+      <line x1="14.5" y1="3.25" x2="14.5" y2="1.25"/>
+      <line x1="14.5" y1="15.85" x2="14.5" y2="17.85"/>
+      <line x1="10.044" y1="5.094" x2="8.63" y2="3.68"/>
+      <line x1="19" y1="14.05" x2="20.414" y2="15.464"/>
+      <line x1="8.2" y1="9.55" x2="6.2" y2="9.55"/>
+      <line x1="20.8" y1="9.55" x2="22.8" y2="9.55"/>
+      <line x1="10.044" y1="14.006" x2="8.63" y2="15.42"/>
+      <line x1="19" y1="5.05" x2="20.414" y2="3.636"/>
+      <circle cx="14.5" cy="9.55" r="3.6"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-moon-with-sun" viewBox="0 0 24 24">
+    <title>Auto light/dark, in dark mode</title>
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round"
+      class="icon-custom-derived-from-feather-sun-and-tabler-moon">
+      <path d="M 8.282 7.007 C 8.385 7.007 8.494 7.007 8.595 7.007 C 5.18 10.184 6.481 15.869 10.942 17.24 C 12.275 17.648 13.706 17.589 15 17.066 C 12.851 22.236 5.91 23.143 2.505 18.696 C -0.897 14.249 1.791 7.786 7.342 7.063 C 7.652 7.021 7.965 7 8.282 7 L 8.282 7.007 Z"/>
+      <line style="opacity: 50%" x1="18" y1="3.705" x2="18" y2="2.5"/>
+      <line style="opacity: 50%" x1="18" y1="11.295" x2="18" y2="12.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="4.816" x2="14.464" y2="3.964"/>
+      <line style="opacity: 50%" x1="20.711" y1="10.212" x2="21.563" y2="11.063"/>
+      <line style="opacity: 50%" x1="14.205" y1="7.5" x2="13.001" y2="7.5"/>
+      <line style="opacity: 50%" x1="21.795" y1="7.5" x2="23" y2="7.5"/>
+      <line style="opacity: 50%" x1="15.316" y1="10.184" x2="14.464" y2="11.036"/>
+      <line style="opacity: 50%" x1="20.711" y1="4.789" x2="21.563" y2="3.937"/>
+      <circle style="opacity: 50%" cx="18" cy="7.5" r="2.169"/>
+    </svg>
+  </symbol>
+  <symbol id="svg-pencil" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-pencil-code">
+      <path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" />
+      <path d="M13.5 6.5l4 4" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+  <symbol id="svg-eye" viewBox="0 0 24 24">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      stroke-width="1" stroke-linecap="round" stroke-linejoin="round" class="icon-tabler-eye-code">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+      <path d="M10 12a2 2 0 1 0 4 0a2 2 0 0 0 -4 0" />
+      <path
+        d="M11.11 17.958c-3.209 -.307 -5.91 -2.293 -8.11 -5.958c2.4 -4 5.4 -6 9 -6c3.6 0 6.6 2 9 6c-.21 .352 -.427 .688 -.647 1.008" />
+      <path d="M20 21l2 -2l-2 -2" />
+      <path d="M17 17l-2 2l2 2" />
+    </svg>
+  </symbol>
+</svg>
+
+<input type="checkbox" class="sidebar-toggle" name="__navigation" id="__navigation">
+<input type="checkbox" class="sidebar-toggle" name="__toc" id="__toc">
+<label class="overlay sidebar-overlay" for="__navigation">
+  <div class="visually-hidden">Hide navigation sidebar</div>
+</label>
+<label class="overlay toc-overlay" for="__toc">
+  <div class="visually-hidden">Hide table of contents sidebar</div>
+</label>
+
+<a class="skip-to-content muted-link" href="#furo-main-content">Skip to content</a>
+
+
+
+<div class="page">
+  <header class="mobile-header">
+    <div class="header-left">
+      <label class="nav-overlay-icon" for="__navigation">
+        <div class="visually-hidden">Toggle site navigation sidebar</div>
+        <i class="icon"><svg><use href="#svg-menu"></use></svg></i>
+      </label>
+    </div>
+    <div class="header-center">
+      <a href="../../../index.html"><div class="brand">AI toolkits for prediction of structure-based protein interaction 0.0.3 documentation</div></a>
+    </div>
+    <div class="header-right">
+      <div class="theme-toggle-container theme-toggle-header">
+        <button class="theme-toggle">
+          <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+          <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+          <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+          <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+          <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+        </button>
+      </div>
+      <label class="toc-overlay-icon toc-header-icon" for="__toc">
+        <div class="visually-hidden">Toggle table of contents sidebar</div>
+        <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+      </label>
+    </div>
+  </header>
+  <aside class="sidebar-drawer">
+    <div class="sidebar-container">
+      
+      <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
+  
+  
+  <span class="sidebar-brand-text">AI toolkits for prediction of structure-based protein interaction 0.0.3 documentation</span>
+  
+</a><form class="sidebar-search-container" method="get" action="../../../search.html" role="search">
+  <input class="sidebar-search" placeholder="Search" name="q" aria-label="Search">
+  <input type="hidden" name="check_keywords" value="yes">
+  <input type="hidden" name="area" value="default">
+</form>
+<div id="searchbox"></div><div class="sidebar-scroll"><div class="sidebar-tree">
+  <p class="caption" role="heading"><span class="caption-text">Table of Contents</span></p>
+<ul class="current">
+<li class="toctree-l1 has-children"><a class="reference internal" href="../../../backbone/index.html">Backbone Models</a><input class="toctree-checkbox" id="toctree-checkbox-1" name="toctree-checkbox-1" role="switch" type="checkbox"/><label for="toctree-checkbox-1"><div class="visually-hidden">Toggle navigation of Backbone Models</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../../backbone/DeepFold/index.html">DeepFold</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../../backbone/MiniWorld/index.html">MiniWorld</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="../../../backbone/RoseTTAFold2/index.html">RoseTTAFold2</a><input class="toctree-checkbox" id="toctree-checkbox-2" name="toctree-checkbox-2" role="switch" type="checkbox"/><label for="toctree-checkbox-2"><div class="visually-hidden">Toggle navigation of RoseTTAFold2</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/input_prep.make_abag_MSA.html">input_prep.make_abag_MSA</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/input_prep.make_paired_MSA_simple.html">input_prep.make_paired_MSA_simple</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/input_prep.parse_cif.html">input_prep.parse_cif</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/input_prep.pdbx.reader.PdbxContainers.html">input_prep.pdbx.reader.PdbxContainers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/input_prep.pdbx.reader.PdbxParser.html">input_prep.pdbx.reader.PdbxParser</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/input_prep.pdbx.reader.PdbxReader.html">input_prep.pdbx.reader.PdbxReader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/input_prep.pdbx.writer.PdbxWriter.html">input_prep.pdbx.writer.PdbxWriter</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.Attention_module.html">network.Attention_module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.AuxiliaryPredictor.html">network.AuxiliaryPredictor</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.Embeddings.html">network.Embeddings</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.RoseTTAFoldModel.html">network.RoseTTAFoldModel</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.SE3_network.html">network.SE3_network</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.Track_module.html">network.Track_module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.arguments.html">network.arguments</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.coords6d.html">network.coords6d</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.data_loader.html">network.data_loader</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.featurizing.html">network.featurizing</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.ffindex.html">network.ffindex</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.kinematics.html">network.kinematics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.loss.html">network.loss</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.memory.html">network.memory</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.parsers.html">network.parsers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.predict.html">network.predict</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.predict_abag.html">network.predict_abag</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.scheduler.html">network.scheduler</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.scoring.html">network.scoring</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.symmetry.html">network.symmetry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.train_multi_deep.html">network.train_multi_deep</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.util.html">network.util</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/network.util_module.html">network.util_module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/se3_transformer.data_loading.data_module.html">se3_transformer.data_loading.data_module</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/se3_transformer.data_loading.qm9.html">se3_transformer.data_loading.qm9</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/se3_transformer.model.basis.html">se3_transformer.model.basis</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/se3_transformer.model.fiber.html">se3_transformer.model.fiber</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/se3_transformer.model.layers.attention.html">se3_transformer.model.layers.attention</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/se3_transformer.model.layers.convolution.html">se3_transformer.model.layers.convolution</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/se3_transformer.model.layers.linear.html">se3_transformer.model.layers.linear</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/se3_transformer.model.layers.norm.html">se3_transformer.model.layers.norm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/se3_transformer.model.layers.pooling.html">se3_transformer.model.layers.pooling</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/se3_transformer.model.transformer.html">se3_transformer.model.transformer</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/se3_transformer.runtime.callbacks.html">se3_transformer.runtime.callbacks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/se3_transformer.runtime.gpu_affinity.html">se3_transformer.runtime.gpu_affinity</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/se3_transformer.runtime.inference.html">se3_transformer.runtime.inference</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/se3_transformer.runtime.loggers.html">se3_transformer.runtime.loggers</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/se3_transformer.runtime.metrics.html">se3_transformer.runtime.metrics</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/se3_transformer.runtime.training.html">se3_transformer.runtime.training</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/generated/se3_transformer.runtime.utils.html">se3_transformer.runtime.utils</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../../backbone/RoseTTAFold2/notices.html">RoseTTAFold2 credits and licenses</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current has-children"><a class="reference internal" href="../../index.html">Tools</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-3" name="toctree-checkbox-3" role="switch" type="checkbox"/><label for="toctree-checkbox-3"><div class="visually-hidden">Toggle navigation of Tools</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../../BAPred/index.html">BAPred</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../BindingRMSD/index.html">BindingRMSD</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../BIS-ProteinStructure-libraries/index.html">BIS Protein Structure</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../SwinSite/index.html">SwinSite</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../DiffAlign/index.html">DiffAlign</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../gd_dl/index.html">GalaxyDock DL</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../PromptBind/index.html">PromptBind</a></li>
+<li class="toctree-l2 current has-children"><a class="reference internal" href="../index.html">NuriKit</a><input checked="" class="toctree-checkbox" id="toctree-checkbox-4" name="toctree-checkbox-4" role="switch" type="checkbox"/><label for="toctree-checkbox-4"><div class="visually-hidden">Toggle navigation of NuriKit</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="nuri.html">nuri</a></li>
+<li class="toctree-l3 current current-page"><a class="current reference internal" href="#">nuri.core</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nuri.core.geometry.html">nuri.core.geometry</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nuri.algo.html">nuri.algo</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nuri.desc.html">nuri.desc</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nuri.fmt.html">nuri.fmt</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nuri.fmt.pdb.html">nuri.fmt.pdb</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nuri.tools.galign.html">nuri.tools.galign</a></li>
+<li class="toctree-l3"><a class="reference internal" href="nuri.tools.tm.html">nuri.tools.tm</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../notices.html">NuriKit credits and licenses</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../../examples/index.html">Examples</a></li>
+</ul>
+
+</div>
+</div>
+
+      </div>
+      
+    </div>
+  </aside>
+  <div class="main">
+    <div class="content">
+      <div class="article-container">
+        <a href="#" class="back-to-top muted-link">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+            <path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8v12z"></path>
+          </svg>
+          <span>Back to top</span>
+        </a>
+        <div class="content-icon-container">
+          <div class="view-this-page">
+  <a class="muted-link" href="../../../_sources/tool/NuriKit/generated/nuri.core.rst.txt" title="View this page">
+    <svg><use href="#svg-eye"></use></svg>
+    <span class="visually-hidden">View this page</span>
+  </a>
+</div>
+<div class="theme-toggle-container theme-toggle-content">
+            <button class="theme-toggle">
+              <div class="visually-hidden">Toggle Light / Dark / Auto color theme</div>
+              <svg class="theme-icon-when-auto-light"><use href="#svg-sun-with-moon"></use></svg>
+              <svg class="theme-icon-when-auto-dark"><use href="#svg-moon-with-sun"></use></svg>
+              <svg class="theme-icon-when-dark"><use href="#svg-moon"></use></svg>
+              <svg class="theme-icon-when-light"><use href="#svg-sun"></use></svg>
+            </button>
+          </div>
+          <label class="toc-overlay-icon toc-content-icon" for="__toc">
+            <div class="visually-hidden">Toggle table of contents sidebar</div>
+            <i class="icon"><svg><use href="#svg-toc"></use></svg></i>
+          </label>
+        </div>
+        <article role="main" id="furo-main-content">
+          <section id="module-nuri.core">
+<span id="nuri-core"></span><h1>nuri.core<a class="headerlink" href="#module-nuri.core" title="Link to this heading">¶</a></h1>
+<p>131 named entries · <a class="reference external" href="https://github.com/iitp-ppi/nurikit/tree/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core">Source</a></p>
+<section id="functions">
+<h2>Functions<a class="headerlink" href="#functions" title="Link to this heading">¶</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="nuri.core.seed_thread">
+<span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">seed_thread</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">seed</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.seed_thread" title="Link to this definition">¶</a></dt>
+<dd><p>Set the seed of random number generator for the current thread.</p>
+<p>Parameters with defaults: <code class="docutils literal notranslate"><span class="pre">seed</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">seed</span></code> — The seed to set. If not specified, a random seed is chosen.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/_core_module.cpp#L23">Source, line 23</a></p>
+</dd></dl>
+
+</section>
+<section id="atom">
+<h2>Atom<a class="headerlink" href="#atom" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.Atom">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">Atom</span></span><a class="headerlink" href="#nuri.core.Atom" title="Link to this definition">¶</a></dt>
+<dd><p>An atom of a molecule.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L517">Source, line 517</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Atom.count_heavy_neighbors">
+<span class="sig-prename descclassname"><span class="pre">Atom.</span></span><span class="sig-name descname"><span class="pre">count_heavy_neighbors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Atom.count_heavy_neighbors" title="Link to this definition">¶</a></dt>
+<dd><p>Count heavy neighbors connected to the atom. A heavy atom is an atom that is not hydrogen.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L280">Source, line 280</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Atom.count_hydrogens">
+<span class="sig-prename descclassname"><span class="pre">Atom.</span></span><span class="sig-name descname"><span class="pre">count_hydrogens</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Atom.count_hydrogens" title="Link to this definition">¶</a></dt>
+<dd><p>Count hydrogen atoms connected to the atom. Includes both explicit and implicit hydrogens.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L287">Source, line 287</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Atom.count_neighbors">
+<span class="sig-prename descclassname"><span class="pre">Atom.</span></span><span class="sig-name descname"><span class="pre">count_neighbors</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Atom.count_neighbors" title="Link to this definition">¶</a></dt>
+<dd><p>Count connected atoms to the atom. Includes both explicit and implicit neighbors.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L269">Source, line 269</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Atom.id">
+<span class="sig-prename descclassname"><span class="pre">Atom.</span></span><span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#nuri.core.Atom.id" title="Link to this definition">¶</a></dt>
+<dd><p>A unique identifier of the atom in the molecule. The identifier is guaranteed to be unique within the atoms of the molecule.</p>
+<ul class="simple">
+<li><p>Type — int</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L258">Source, line 258</a></p>
+</dd></dl>
+
+</section>
+<section id="atomdata">
+<h2>AtomData<a class="headerlink" href="#atomdata" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.AtomData">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">AtomData</span></span><a class="headerlink" href="#nuri.core.AtomData" title="Link to this definition">¶</a></dt>
+<dd><p>Data of an atom in a molecule. Refer to the nuri::AtomData class in the C++ reference for more details.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L513">Source, line 513</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.AtomData.props">
+<span class="sig-prename descclassname"><span class="pre">AtomData.</span></span><span class="sig-name descname"><span class="pre">props</span></span><a class="headerlink" href="#nuri.core.AtomData.props" title="Link to this definition">¶</a></dt>
+<dd><p>A dictionary-like object to store additional properties of the atom. The keys and values are both strings.</p>
+<ul class="simple">
+<li><p>Type — collections.abc.MutableMapping[str, str]</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L245">Source, line 245</a></p>
+</dd></dl>
+
+</section>
+<section id="bond">
+<h2>Bond<a class="headerlink" href="#bond" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.Bond">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">Bond</span></span><a class="headerlink" href="#nuri.core.Bond" title="Link to this definition">¶</a></dt>
+<dd><p>A bond of a molecule.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L536">Source, line 536</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Bond.id">
+<span class="sig-prename descclassname"><span class="pre">Bond.</span></span><span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#nuri.core.Bond.id" title="Link to this definition">¶</a></dt>
+<dd><p>A unique identifier of the bond in the molecule. The identifier is guaranteed to be unique within the bonds of the molecule.</p>
+<ul class="simple">
+<li><p>Type — int</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L331">Source, line 331</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Bond.rotate">
+<span class="sig-prename descclassname"><span class="pre">Bond.</span></span><span class="sig-name descname"><span class="pre">rotate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">angle</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">rotate_src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">strict</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Bond.rotate" title="Link to this definition">¶</a></dt>
+<dd><p>Rotate the bond by the given angle. The components connected only to the destination atom (excluding this bond) are rotated around the bond axis. Rotation is done in the direction of the right-hand rule, i.e., the rotation is counter-clockwise with respect to the src -&gt; dst vector.</p>
+<p>Parameters with defaults: <code class="docutils literal notranslate"><span class="pre">rotate_src</span></code>, <code class="docutils literal notranslate"><span class="pre">strict</span></code>, <code class="docutils literal notranslate"><span class="pre">conf</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">angle</span></code> — The angle to rotate the bond by, in degrees.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">rotate_src</span></code> — If True, the source atom side is rotated instead.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">strict</span></code> — If True, rotation will fail for multiple bonds and conjugated bonds. If False, the rotation will be attempted regardless.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">conf</span></code> — The index of the conformation to rotate the bond in. If not given, all conformations are rotated.</p></li>
+<li><p>Raises ValueError — If the bond is not rotatable. If strict is False, it will be raised only if the bond is a member of a ring, as it will be impossible to rotate the bond without breaking the ring.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L343">Source, line 343</a></p>
+</dd></dl>
+
+</section>
+<section id="bondconfig">
+<h2>BondConfig<a class="headerlink" href="#bondconfig" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.BondConfig">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">BondConfig</span></span><a class="headerlink" href="#nuri.core.BondConfig" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L228">Source, line 228</a></p>
+</dd></dl>
+
+</section>
+<section id="bonddata">
+<h2>BondData<a class="headerlink" href="#bonddata" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.BondData">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">BondData</span></span><a class="headerlink" href="#nuri.core.BondData" title="Link to this definition">¶</a></dt>
+<dd><p>Data of a bond in a molecule. Refer to the nuri::BondData class in the C++ reference for more details.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L532">Source, line 532</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.BondData.props">
+<span class="sig-prename descclassname"><span class="pre">BondData.</span></span><span class="sig-name descname"><span class="pre">props</span></span><a class="headerlink" href="#nuri.core.BondData.props" title="Link to this definition">¶</a></dt>
+<dd><p>A dictionary-like object to store additional properties of the bond. The keys and values are both strings.</p>
+<ul class="simple">
+<li><p>Type — collections.abc.MutableMapping[str, str]</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L318">Source, line 318</a></p>
+</dd></dl>
+
+</section>
+<section id="bondorder">
+<h2>BondOrder<a class="headerlink" href="#bondorder" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.BondOrder">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">BondOrder</span></span><a class="headerlink" href="#nuri.core.BondOrder" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L141">Source, line 141</a></p>
+</dd></dl>
+
+</section>
+<section id="chirality">
+<h2>Chirality<a class="headerlink" href="#chirality" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.Chirality">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">Chirality</span></span><a class="headerlink" href="#nuri.core.Chirality" title="Link to this definition">¶</a></dt>
+<dd><p>Chirality of an atom.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L151">Source, line 151</a></p>
+</dd></dl>
+
+</section>
+<section id="element">
+<h2>Element<a class="headerlink" href="#element" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.Element">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">Element</span></span><a class="headerlink" href="#nuri.core.Element" title="Link to this definition">¶</a></dt>
+<dd><p>An element.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L56">Source, line 56</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Element.atomic_number">
+<span class="sig-prename descclassname"><span class="pre">Element.</span></span><span class="sig-name descname"><span class="pre">atomic_number</span></span><a class="headerlink" href="#nuri.core.Element.atomic_number" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L143">Source, line 143</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Element.atomic_weight">
+<span class="sig-prename descclassname"><span class="pre">Element.</span></span><span class="sig-name descname"><span class="pre">atomic_weight</span></span><a class="headerlink" href="#nuri.core.Element.atomic_weight" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L153">Source, line 153</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Element.covalent_radius">
+<span class="sig-prename descclassname"><span class="pre">Element.</span></span><span class="sig-name descname"><span class="pre">covalent_radius</span></span><a class="headerlink" href="#nuri.core.Element.covalent_radius" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L155">Source, line 155</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Element.eneg">
+<span class="sig-prename descclassname"><span class="pre">Element.</span></span><span class="sig-name descname"><span class="pre">eneg</span></span><a class="headerlink" href="#nuri.core.Element.eneg" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L159">Source, line 159</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Element.get_isotope">
+<span class="sig-prename descclassname"><span class="pre">Element.</span></span><span class="sig-name descname"><span class="pre">get_isotope</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">mass_number</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Element.get_isotope" title="Link to this definition">¶</a></dt>
+<dd><p>Get an isotope of this element by mass number.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">mass_number</span></code> — The mass number of the isotope.</p></li>
+<li><p>Raises ValueError — If no such isotope exists.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L165">Source, line 165</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Element.group">
+<span class="sig-prename descclassname"><span class="pre">Element.</span></span><span class="sig-name descname"><span class="pre">group</span></span><a class="headerlink" href="#nuri.core.Element.group" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L151">Source, line 151</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Element.isotopes">
+<span class="sig-prename descclassname"><span class="pre">Element.</span></span><span class="sig-name descname"><span class="pre">isotopes</span></span><a class="headerlink" href="#nuri.core.Element.isotopes" title="Link to this definition">¶</a></dt>
+<dd><ul class="simple">
+<li><p>Type — collections.abc.Sequence[Isotope]</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L163">Source, line 163</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Element.major_isotope">
+<span class="sig-prename descclassname"><span class="pre">Element.</span></span><span class="sig-name descname"><span class="pre">major_isotope</span></span><a class="headerlink" href="#nuri.core.Element.major_isotope" title="Link to this definition">¶</a></dt>
+<dd><ul class="simple">
+<li><p>Type — Isotope</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L161">Source, line 161</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Element.name">
+<span class="sig-prename descclassname"><span class="pre">Element.</span></span><span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#nuri.core.Element.name" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L147">Source, line 147</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Element.period">
+<span class="sig-prename descclassname"><span class="pre">Element.</span></span><span class="sig-name descname"><span class="pre">period</span></span><a class="headerlink" href="#nuri.core.Element.period" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L149">Source, line 149</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Element.symbol">
+<span class="sig-prename descclassname"><span class="pre">Element.</span></span><span class="sig-name descname"><span class="pre">symbol</span></span><a class="headerlink" href="#nuri.core.Element.symbol" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L145">Source, line 145</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Element.vdw_radius">
+<span class="sig-prename descclassname"><span class="pre">Element.</span></span><span class="sig-name descname"><span class="pre">vdw_radius</span></span><a class="headerlink" href="#nuri.core.Element.vdw_radius" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L157">Source, line 157</a></p>
+</dd></dl>
+
+</section>
+<section id="hyb">
+<h2>Hyb<a class="headerlink" href="#hyb" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.Hyb">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">Hyb</span></span><a class="headerlink" href="#nuri.core.Hyb" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L129">Source, line 129</a></p>
+</dd></dl>
+
+</section>
+<section id="isotope">
+<h2>Isotope<a class="headerlink" href="#isotope" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.Isotope">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">Isotope</span></span><a class="headerlink" href="#nuri.core.Isotope" title="Link to this definition">¶</a></dt>
+<dd><p>An isotope of an element.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L71">Source, line 71</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Isotope.abundance">
+<span class="sig-prename descclassname"><span class="pre">Isotope.</span></span><span class="sig-name descname"><span class="pre">abundance</span></span><a class="headerlink" href="#nuri.core.Isotope.abundance" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L94">Source, line 94</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Isotope.atomic_weight">
+<span class="sig-prename descclassname"><span class="pre">Isotope.</span></span><span class="sig-name descname"><span class="pre">atomic_weight</span></span><a class="headerlink" href="#nuri.core.Isotope.atomic_weight" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L93">Source, line 93</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Isotope.element">
+<span class="sig-prename descclassname"><span class="pre">Isotope.</span></span><span class="sig-name descname"><span class="pre">element</span></span><a class="headerlink" href="#nuri.core.Isotope.element" title="Link to this definition">¶</a></dt>
+<dd><p>The element of this isotope.</p>
+<ul class="simple">
+<li><p>Type — Element</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L81">Source, line 81</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Isotope.mass_number">
+<span class="sig-prename descclassname"><span class="pre">Isotope.</span></span><span class="sig-name descname"><span class="pre">mass_number</span></span><a class="headerlink" href="#nuri.core.Isotope.mass_number" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L92">Source, line 92</a></p>
+</dd></dl>
+
+</section>
+<section id="molecule">
+<h2>Molecule<a class="headerlink" href="#molecule" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.Molecule">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">Molecule</span></span><a class="headerlink" href="#nuri.core.Molecule" title="Link to this definition">¶</a></dt>
+<dd><p>A molecule. Refer to the nuri::Molecule class in the C++ reference for more details.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L481">Source, line 481</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.add_conf">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">add_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coords</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.add_conf" title="Link to this definition">¶</a></dt>
+<dd><p>Add a conformation to the molecule at the end.</p>
+<p>2 registered overloads. The signature above represents one declaration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">coords</span></code> — The coordinates of the atoms in the conformation. Must be convertible to a numpy array of shape (num_atoms, 3).</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L869">Source, line 869</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.add_from">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">add_from</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.add_from" title="Link to this definition">¶</a></dt>
+<dd><p>Add all atoms and bonds from another molecule to the molecule.</p>
+<p>3 registered overloads. The signature above represents one declaration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">other</span></code> — The molecule to add from.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L1032">Source, line 1032</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.assign_charges">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">assign_charges</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">method</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.assign_charges" title="Link to this definition">¶</a></dt>
+<dd><p>Assign partial charges to the molecule.</p>
+<p>Parameters with defaults: <code class="docutils literal notranslate"><span class="pre">method</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">method</span></code> — The charge assignment method. See below for the possible charge assignment methods. Default to “gasteiger”.</p></li>
+<li><p>Raises RuntimeError — If the charge assignment method fails.</p></li>
+<li><p>Raises ValueError — If the charge assignment method is not supported.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L1146">Source, line 1146</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.atom">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">atom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.atom" title="Link to this definition">¶</a></dt>
+<dd><p>Get an atom of the molecule.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">idx</span></code> — The index of the atom to get.</p></li>
+<li><p>Return type — Atom</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L605">Source, line 605</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.bond">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">bond</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.bond" title="Link to this definition">¶</a></dt>
+<dd><p>Get a bond of the molecule.</p>
+<p>3 registered overloads. The signature above represents one declaration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">idx</span></code> — The index of the bond to get.</p></li>
+<li><p>Return type — Bond</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L635">Source, line 635</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.bonds">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">bonds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.bonds" title="Link to this definition">¶</a></dt>
+<dd><p>A wrapper object to access the bonds of the molecule. You can iterate the bonds of the molecule with this object.</p>
+<ul class="simple">
+<li><p>Return type — collections.abc.Sequence[Bond]</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L627">Source, line 627</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.clear">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.clear" title="Link to this definition">¶</a></dt>
+<dd><p>Effectively resets the molecule to an empty state.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L1020">Source, line 1020</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.clear_atoms">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">clear_atoms</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.clear_atoms" title="Link to this definition">¶</a></dt>
+<dd><p>Clear all atoms and bonds of the molecule. Other metadata are left unmodified.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L998">Source, line 998</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.clear_bonds">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">clear_bonds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.clear_bonds" title="Link to this definition">¶</a></dt>
+<dd><p>Clear all bonds of the molecule. Atoms and other metadata are left unmodified.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L1009">Source, line 1009</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.clear_confs">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">clear_confs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.clear_confs" title="Link to this definition">¶</a></dt>
+<dd><p>Remove all conformations from the molecule.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L925">Source, line 925</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.conceal_hydrogens">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">conceal_hydrogens</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.conceal_hydrogens" title="Link to this definition">¶</a></dt>
+<dd><p>Convert trivial explicit hydrogen atoms of the molecule to implicit hydrogens.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L982">Source, line 982</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.conformers">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">conformers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.conformers" title="Link to this definition">¶</a></dt>
+<dd><p>Get an iterable object of all conformations of the molecule. Each conformation is a 2D array of shape (num_atoms, 3). It is not available to update the coordinates from the returned conformers; you should manually assign to the conformers to update the coordinates.</p>
+<ul class="simple">
+<li><p>Return type — collections.abc.Iterable[numpy.ndarray]</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L930">Source, line 930</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.del_conf">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">del_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.del_conf" title="Link to this definition">¶</a></dt>
+<dd><p>Remove a conformation from the molecule.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">conf</span></code> — The index of the conformation to remove.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L909">Source, line 909</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.get_conf">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">get_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.get_conf" title="Link to this definition">¶</a></dt>
+<dd><p>Get the coordinates of the atoms in a conformation.</p>
+<p>Parameters with defaults: <code class="docutils literal notranslate"><span class="pre">conf</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">conf</span></code> — The index of the conformation to get the coordinates from.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L839">Source, line 839</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.has_bond">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">has_bond</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.has_bond" title="Link to this definition">¶</a></dt>
+<dd><p>Check if two atoms are connected by a bond.</p>
+<p>2 registered overloads. The signature above represents one declaration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">src</span></code> — The source atom of the bond.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dst</span></code> — The destination atom of the bond.</p></li>
+<li><p>Raises IndexError — If the source or destination atom does not exist.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L707">Source, line 707</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.mutator">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">mutator</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.mutator" title="Link to this definition">¶</a></dt>
+<dd><p>Get a mutator for the molecule. Use this as a context manager to make changes to the molecule.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L944">Source, line 944</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Molecule.name">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#nuri.core.Molecule.name" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L1126">Source, line 1126</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.neighbor">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">neighbor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.neighbor" title="Link to this definition">¶</a></dt>
+<dd><p>Get a neighbor of the molecule.</p>
+<p>2 registered overloads. The signature above represents one declaration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">src</span></code> — The index of the source atom of the neighbor.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dst</span></code> — The index of the destination atom of the neighbor.</p></li>
+<li><p>Return type — Neighbor</p></li>
+<li><p>Raises ValueError — If the underlying bond does not exist.</p></li>
+<li><p>Raises IndexError — If the source or destination atom does not exist.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L739">Source, line 739</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.num_atoms">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">num_atoms</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.num_atoms" title="Link to this definition">¶</a></dt>
+<dd><p>Get the number of atoms in the molecule. Equivalent to len(mol).</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L623">Source, line 623</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.num_bonds">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">num_bonds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.num_bonds" title="Link to this definition">¶</a></dt>
+<dd><p>Get the number of bonds in the molecule. Equivalent to len(mol.bonds).</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L735">Source, line 735</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.num_confs">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">num_confs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.num_confs" title="Link to this definition">¶</a></dt>
+<dd><p>Get the number of conformations of the molecule.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L920">Source, line 920</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.num_fragments">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">num_fragments</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.num_fragments" title="Link to this definition">¶</a></dt>
+<dd><p>The number of connected components (fragments) in the molecule.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L1137">Source, line 1137</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.num_sssr">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">num_sssr</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.num_sssr" title="Link to this definition">¶</a></dt>
+<dd><p>The number of smallest set of smallest rings (SSSR) in the molecule.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L1130">Source, line 1130</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Molecule.props">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">props</span></span><a class="headerlink" href="#nuri.core.Molecule.props" title="Link to this definition">¶</a></dt>
+<dd><p>A dictionary-like object to store additional properties of the molecule. The keys and values are both strings.</p>
+<ul class="simple">
+<li><p>Type — collections.abc.MutableMapping[str, str]</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L1110">Source, line 1110</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.reveal_hydrogens">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">reveal_hydrogens</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">update_confs</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">optimize</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.reveal_hydrogens" title="Link to this definition">¶</a></dt>
+<dd><p>Convert implicit hydrogen atoms of the molecule to explicit hydrogens.</p>
+<p>Parameters with defaults: <code class="docutils literal notranslate"><span class="pre">update_confs</span></code>, <code class="docutils literal notranslate"><span class="pre">optimize</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">update_confs</span></code> — If True, the conformations of the molecule will be updated to include the newly added hydrogens. When set to False, the coordinates of the added hydrogens will have garbage values. Default to True.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">optimize</span></code> — If True, the conformations will be optimized after adding hydrogens. Default to True. This parameter is ignored if update_confs is False.</p></li>
+<li><p>Raises ValueError — If the hydrogens cannot be added. This can only happen if update_confs is True and the molecule has at least one conformation.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L959">Source, line 959</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.sanitize">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">sanitize</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conjugation</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">aromaticity</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hyb</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">valence</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.sanitize" title="Link to this definition">¶</a></dt>
+<dd><p>Sanitize the molecule.</p>
+<p>Parameters with defaults: <code class="docutils literal notranslate"><span class="pre">conjugation</span></code>, <code class="docutils literal notranslate"><span class="pre">aromaticity</span></code>, <code class="docutils literal notranslate"><span class="pre">hyb</span></code>, <code class="docutils literal notranslate"><span class="pre">valence</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">conjugation</span></code> — If True, sanitize conjugation.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">aromaticity</span></code> — If True, sanitize aromaticity.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">hyb</span></code> — If True, sanitize hybridization.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">valence</span></code> — If True, sanitize valence.</p></li>
+<li><p>Raises ValueError — If the sanitization fails.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L787">Source, line 787</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.set_conf">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">set_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coords</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.set_conf" title="Link to this definition">¶</a></dt>
+<dd><p>Set the coordinates of the atoms in a conformation.</p>
+<p>Parameters with defaults: <code class="docutils literal notranslate"><span class="pre">conf</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">coords</span></code> — The coordinates of the atoms in the conformation. Must be convertible to a numpy array of shape (num_atoms, 3).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">conf</span></code> — The index of the conformation to set the coordinates to.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L856">Source, line 856</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Molecule.sub">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">sub</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atoms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bonds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cat</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Molecule.sub" title="Link to this definition">¶</a></dt>
+<dd><p>Create a substructure of the molecule.</p>
+<p>Parameters with defaults: <code class="docutils literal notranslate"><span class="pre">atoms</span></code>, <code class="docutils literal notranslate"><span class="pre">bonds</span></code>, <code class="docutils literal notranslate"><span class="pre">cat</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cat</span></code> — The category of the substructure.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L1068">Source, line 1068</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Molecule.subs">
+<span class="sig-prename descclassname"><span class="pre">Molecule.</span></span><span class="sig-name descname"><span class="pre">subs</span></span><a class="headerlink" href="#nuri.core.Molecule.subs" title="Link to this definition">¶</a></dt>
+<dd><p>A container of substructures of the molecule. You can iterate the substructures of the molecule with this object.</p>
+<ul class="simple">
+<li><p>Type — SubstructureContainer</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L1102">Source, line 1102</a></p>
+</dd></dl>
+
+</section>
+<section id="mutator">
+<h2>Mutator<a class="headerlink" href="#mutator" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.Mutator">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">Mutator</span></span><a class="headerlink" href="#nuri.core.Mutator" title="Link to this definition">¶</a></dt>
+<dd><p>A mutator for a molecule. Use this as a context manager to make changes to a molecule.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L485">Source, line 485</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Mutator.add_atom">
+<span class="sig-prename descclassname"><span class="pre">Mutator.</span></span><span class="sig-name descname"><span class="pre">add_atom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Mutator.add_atom" title="Link to this definition">¶</a></dt>
+<dd><p>Add an atom to the molecule.</p>
+<p>Parameters with defaults: <code class="docutils literal notranslate"><span class="pre">data</span></code></p>
+<p>2 registered overloads. The signature above represents one declaration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">data</span></code> — The data of the atom to add. If not given, the atom is added with default properties.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L1180">Source, line 1180</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Mutator.add_bond">
+<span class="sig-prename descclassname"><span class="pre">Mutator.</span></span><span class="sig-name descname"><span class="pre">add_bond</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">order</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Mutator.add_bond" title="Link to this definition">¶</a></dt>
+<dd><p>Add a bond to the molecule.</p>
+<p>Parameters with defaults: <code class="docutils literal notranslate"><span class="pre">order</span></code></p>
+<p>4 registered overloads. The signature above represents one declaration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">src</span></code> — The index of the source atom.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dst</span></code> — The index of the destination atom.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">order</span></code> — The order of the bond to add. Other properties of the bond are set to default. If not given, the bond is added with single bond order.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L1228">Source, line 1228</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Mutator.clear">
+<span class="sig-prename descclassname"><span class="pre">Mutator.</span></span><span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Mutator.clear" title="Link to this definition">¶</a></dt>
+<dd><p>Effectively resets the molecule to an empty state.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L1364">Source, line 1364</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Mutator.clear_atoms">
+<span class="sig-prename descclassname"><span class="pre">Mutator.</span></span><span class="sig-name descname"><span class="pre">clear_atoms</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Mutator.clear_atoms" title="Link to this definition">¶</a></dt>
+<dd><p>Clear all atoms and bonds of the molecule. Other metadata are left unmodified.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L1352">Source, line 1352</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Mutator.clear_bonds">
+<span class="sig-prename descclassname"><span class="pre">Mutator.</span></span><span class="sig-name descname"><span class="pre">clear_bonds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Mutator.clear_bonds" title="Link to this definition">¶</a></dt>
+<dd><p>Clear all bonds of the molecule. Atoms and other metadata are left unmodified.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L1358">Source, line 1358</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Mutator.mark_atom_erase">
+<span class="sig-prename descclassname"><span class="pre">Mutator.</span></span><span class="sig-name descname"><span class="pre">mark_atom_erase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Mutator.mark_atom_erase" title="Link to this definition">¶</a></dt>
+<dd><p>Mark an atom to be erased from the molecule. The atom is not erased until the context manager is exited.</p>
+<p>2 registered overloads. The signature above represents one declaration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">idx</span></code> — The index of the atom to erase.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L1204">Source, line 1204</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Mutator.mark_bond_erase">
+<span class="sig-prename descclassname"><span class="pre">Mutator.</span></span><span class="sig-name descname"><span class="pre">mark_bond_erase</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Mutator.mark_bond_erase" title="Link to this definition">¶</a></dt>
+<dd><p>Mark a bond to be erased from the molecule. The bond is not erased until the context manager is exited.</p>
+<p>4 registered overloads. The signature above represents one declaration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">src</span></code> — The index of the source atom of the bond.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dst</span></code> — The index of the destination atom of the bond.</p></li>
+<li><p>Raises ValueError — If the bond does not exist.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L1294">Source, line 1294</a></p>
+</dd></dl>
+
+</section>
+<section id="neighbor">
+<h2>Neighbor<a class="headerlink" href="#neighbor" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.Neighbor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">Neighbor</span></span><a class="headerlink" href="#nuri.core.Neighbor" title="Link to this definition">¶</a></dt>
+<dd><p>A neighbor of an atom in a molecule.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L510">Source, line 510</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Neighbor.bond">
+<span class="sig-prename descclassname"><span class="pre">Neighbor.</span></span><span class="sig-name descname"><span class="pre">bond</span></span><a class="headerlink" href="#nuri.core.Neighbor.bond" title="Link to this definition">¶</a></dt>
+<dd><p>The bond between the source and destination atoms.</p>
+<ul class="simple">
+<li><p>Type — Bond</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L574">Source, line 574</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Neighbor.dst">
+<span class="sig-prename descclassname"><span class="pre">Neighbor.</span></span><span class="sig-name descname"><span class="pre">dst</span></span><a class="headerlink" href="#nuri.core.Neighbor.dst" title="Link to this definition">¶</a></dt>
+<dd><p>The destination atom of the bond.</p>
+<ul class="simple">
+<li><p>Type — Atom</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L568">Source, line 568</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Neighbor.src">
+<span class="sig-prename descclassname"><span class="pre">Neighbor.</span></span><span class="sig-name descname"><span class="pre">src</span></span><a class="headerlink" href="#nuri.core.Neighbor.src" title="Link to this definition">¶</a></dt>
+<dd><p>The source atom of the bond.</p>
+<ul class="simple">
+<li><p>Type — Atom</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/molecule.cpp#L562">Source, line 562</a></p>
+</dd></dl>
+
+</section>
+<section id="periodictable">
+<h2>PeriodicTable<a class="headerlink" href="#periodictable" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.PeriodicTable">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">PeriodicTable</span></span><a class="headerlink" href="#nuri.core.PeriodicTable" title="Link to this definition">¶</a></dt>
+<dd><p>The periodic table of elements.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L194">Source, line 194</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.PeriodicTable.get">
+<span class="sig-prename descclassname"><span class="pre">PeriodicTable.</span></span><span class="sig-name descname"><span class="pre">get</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.PeriodicTable.get" title="Link to this definition">¶</a></dt>
+<dd><p>Get the singleton PeriodicTable object (same as nuri.periodic_table).</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/element.cpp#L246">Source, line 246</a></p>
+</dd></dl>
+
+</section>
+<section id="proxysubatom">
+<h2>ProxySubAtom<a class="headerlink" href="#proxysubatom" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.ProxySubAtom">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">ProxySubAtom</span></span><a class="headerlink" href="#nuri.core.ProxySubAtom" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L1036">Source, line 1036</a></p>
+</dd></dl>
+
+</section>
+<section id="proxysubbond">
+<h2>ProxySubBond<a class="headerlink" href="#proxysubbond" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.ProxySubBond">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">ProxySubBond</span></span><a class="headerlink" href="#nuri.core.ProxySubBond" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L1037">Source, line 1037</a></p>
+</dd></dl>
+
+</section>
+<section id="proxysubneighbor">
+<h2>ProxySubNeighbor<a class="headerlink" href="#proxysubneighbor" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.ProxySubNeighbor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">ProxySubNeighbor</span></span><a class="headerlink" href="#nuri.core.ProxySubNeighbor" title="Link to this definition">¶</a></dt>
+<dd><p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L1038">Source, line 1038</a></p>
+</dd></dl>
+
+</section>
+<section id="proxysubstructure">
+<h2>ProxySubstructure<a class="headerlink" href="#proxysubstructure" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.ProxySubstructure">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">ProxySubstructure</span></span><a class="headerlink" href="#nuri.core.ProxySubstructure" title="Link to this definition">¶</a></dt>
+<dd><p>This represents a substructure managed by a molecule. If a user wishes to create a short-lived substructure not managed by a molecule, use Molecule.substructure method instead.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L1020">Source, line 1020</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.ProxySubstructure.copy">
+<span class="sig-prename descclassname"><span class="pre">ProxySubstructure.</span></span><span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.ProxySubstructure.copy" title="Link to this definition">¶</a></dt>
+<dd><p>Create a copy of the substructure. The returned substructure is not managed by the parent molecule.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L1087">Source, line 1087</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.ProxySubstructure.props">
+<span class="sig-prename descclassname"><span class="pre">ProxySubstructure.</span></span><span class="sig-name descname"><span class="pre">props</span></span><a class="headerlink" href="#nuri.core.ProxySubstructure.props" title="Link to this definition">¶</a></dt>
+<dd><p>A dictionary-like object to store additional properties of the substructure. The keys and values are both strings.</p>
+<ul class="simple">
+<li><p>Type — collections.abc.MutableMapping[str, str]</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L1072">Source, line 1072</a></p>
+</dd></dl>
+
+</section>
+<section id="subatom">
+<h2>SubAtom<a class="headerlink" href="#subatom" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.SubAtom">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">SubAtom</span></span><a class="headerlink" href="#nuri.core.SubAtom" title="Link to this definition">¶</a></dt>
+<dd><p>Atom of a substructure.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L1008">Source, line 1008</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.SubAtom.as_parent">
+<span class="sig-prename descclassname"><span class="pre">SubAtom.</span></span><span class="sig-name descname"><span class="pre">as_parent</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.SubAtom.as_parent" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the parent atom of this atom.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L237">Source, line 237</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.SubAtom.id">
+<span class="sig-prename descclassname"><span class="pre">SubAtom.</span></span><span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#nuri.core.SubAtom.id" title="Link to this definition">¶</a></dt>
+<dd><p>A unique identifier of the atom in the substructure. The identifier is guaranteed to be unique within the atoms of the substructure.</p>
+<ul class="simple">
+<li><p>Type — int</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L222">Source, line 222</a></p>
+</dd></dl>
+
+</section>
+<section id="subbond">
+<h2>SubBond<a class="headerlink" href="#subbond" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.SubBond">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">SubBond</span></span><a class="headerlink" href="#nuri.core.SubBond" title="Link to this definition">¶</a></dt>
+<dd><p>Bond of a substructure.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L1011">Source, line 1011</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.SubBond.as_parent">
+<span class="sig-prename descclassname"><span class="pre">SubBond.</span></span><span class="sig-name descname"><span class="pre">as_parent</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.SubBond.as_parent" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the parent bond of this bond.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L259">Source, line 259</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.SubBond.id">
+<span class="sig-prename descclassname"><span class="pre">SubBond.</span></span><span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#nuri.core.SubBond.id" title="Link to this definition">¶</a></dt>
+<dd><p>A unique identifier of the bond in the substructure. The identifier is guaranteed to be unique within the atoms of the substructure.</p>
+<ul class="simple">
+<li><p>Type — int</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L244">Source, line 244</a></p>
+</dd></dl>
+
+</section>
+<section id="subneighbor">
+<h2>SubNeighbor<a class="headerlink" href="#subneighbor" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.SubNeighbor">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">SubNeighbor</span></span><a class="headerlink" href="#nuri.core.SubNeighbor" title="Link to this definition">¶</a></dt>
+<dd><p>Neighbor of a substructure.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L1014">Source, line 1014</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.SubNeighbor.as_parent">
+<span class="sig-prename descclassname"><span class="pre">SubNeighbor.</span></span><span class="sig-name descname"><span class="pre">as_parent</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.SubNeighbor.as_parent" title="Link to this definition">¶</a></dt>
+<dd><p>Returns the parent version of this neighbor.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L269">Source, line 269</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.SubNeighbor.bond">
+<span class="sig-prename descclassname"><span class="pre">SubNeighbor.</span></span><span class="sig-name descname"><span class="pre">bond</span></span><a class="headerlink" href="#nuri.core.SubNeighbor.bond" title="Link to this definition">¶</a></dt>
+<dd><p>Bond between the source and destination atoms.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L266">Source, line 266</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.SubNeighbor.dst">
+<span class="sig-prename descclassname"><span class="pre">SubNeighbor.</span></span><span class="sig-name descname"><span class="pre">dst</span></span><a class="headerlink" href="#nuri.core.SubNeighbor.dst" title="Link to this definition">¶</a></dt>
+<dd><p>Destination atom of the neighbor.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L264">Source, line 264</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.SubNeighbor.src">
+<span class="sig-prename descclassname"><span class="pre">SubNeighbor.</span></span><span class="sig-name descname"><span class="pre">src</span></span><a class="headerlink" href="#nuri.core.SubNeighbor.src" title="Link to this definition">¶</a></dt>
+<dd><p>Source atom of the neighbor.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L262">Source, line 262</a></p>
+</dd></dl>
+
+</section>
+<section id="substructure">
+<h2>Substructure<a class="headerlink" href="#substructure" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.Substructure">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">Substructure</span></span><a class="headerlink" href="#nuri.core.Substructure" title="Link to this definition">¶</a></dt>
+<dd><p>A substructure of a molecule.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L996">Source, line 996</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.add_atoms">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">add_atoms</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atoms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">add_bonds</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.add_atoms" title="Link to this definition">¶</a></dt>
+<dd><p>Add atoms to the substructure.</p>
+<p>Parameters with defaults: <code class="docutils literal notranslate"><span class="pre">add_bonds</span></code></p>
+<ul class="simple">
+<li><p>Raises TypeError — If any atom is not an Atom or int.</p></li>
+<li><p>Raises ValueError — If any atom does not belong to the same molecule.</p></li>
+<li><p>Raises IndexError — If any atom index is out of range.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L578">Source, line 578</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.add_bonds">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">add_bonds</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">bonds</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.add_bonds" title="Link to this definition">¶</a></dt>
+<dd><p>Add bonds to the substructure. If any atom of the bond does not belong to the substructure, the atom is also added to the substructure.</p>
+<ul class="simple">
+<li><p>Raises TypeError — If any bond is not a Bond or int.</p></li>
+<li><p>Raises ValueError — If any bond does not belong to the same molecule.</p></li>
+<li><p>Raises IndexError — If any bond index is out of range.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L607">Source, line 607</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.atom">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">atom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.atom" title="Link to this definition">¶</a></dt>
+<dd><p>Get a substructure atom by index.</p>
+<p>2 registered overloads. The signature above represents one declaration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">idx</span></code> — The index of the atom.</p></li>
+<li><p>Returns — The atom at the given index.</p></li>
+<li><p>Return type — SubAtom</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L312">Source, line 312</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.bond">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">bond</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.bond" title="Link to this definition">¶</a></dt>
+<dd><p>Get a bond by index.</p>
+<p>4 registered overloads. The signature above represents one declaration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">idx</span></code> — The index of the bond.</p></li>
+<li><p>Returns — The bond at the given index.</p></li>
+<li><p>Return type — SubBond</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L357">Source, line 357</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.bonds">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">bonds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.bonds" title="Link to this definition">¶</a></dt>
+<dd><p>Get a collection of bonds in the substructure. Invalidated when the parent molecule is modified, or if the substructure is modified.</p>
+<ul class="simple">
+<li><p>Return type — collections.abc.Sequence[SubBond]</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L348">Source, line 348</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Substructure.category">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">category</span></span><a class="headerlink" href="#nuri.core.Substructure.category" title="Link to this definition">¶</a></dt>
+<dd><p>The category of the substructure. This is used to categorize the substructure.</p>
+<ul class="simple">
+<li><p>Type — SubstructureCategory</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L862">Source, line 862</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.clear">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.clear" title="Link to this definition">¶</a></dt>
+<dd><p>Effectively reset the substructure to an empty state.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L833">Source, line 833</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.clear_atoms">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">clear_atoms</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.clear_atoms" title="Link to this definition">¶</a></dt>
+<dd><p>Remove all atoms from the substructure. The bonds are also removed. Other metadata of the substructure is not affected.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L813">Source, line 813</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.clear_bonds">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">clear_bonds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.clear_bonds" title="Link to this definition">¶</a></dt>
+<dd><p>Remove all bonds from the substructure. The atoms and other metadata of the substructure is not affected.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L823">Source, line 823</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.conceal_hydrogens">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">conceal_hydrogens</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.conceal_hydrogens" title="Link to this definition">¶</a></dt>
+<dd><p>Convert trivial explicit hydrogen atoms of the substructure to implicit hydrogens.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L801">Source, line 801</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.conformers">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">conformers</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.conformers" title="Link to this definition">¶</a></dt>
+<dd><p>Get an iterable object of all conformations of the substructure. Each conformation is a 2D array of shape (num_atoms, 3). It is not available to update the coordinates from the returned conformers; you should manually assign to the conformers to update the coordinates.</p>
+<ul class="simple">
+<li><p>Return type — collections.abc.Iterable[numpy.ndarray]</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L562">Source, line 562</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.erase_atom">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">erase_atom</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub_atom</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.erase_atom" title="Link to this definition">¶</a></dt>
+<dd><p>Remove an atom from the substructure. Any bonds connected to the atom are also removed.</p>
+<p>2 registered overloads. The signature above represents one declaration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sub_atom</span></code> — The sub-atom to remove.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L645">Source, line 645</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.erase_bond">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">erase_bond</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">sub_bond</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.erase_bond" title="Link to this definition">¶</a></dt>
+<dd><p>Remove a bond from the substructure.</p>
+<p>4 registered overloads. The signature above represents one declaration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">sub_bond</span></code> — The sub-bond to remove.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L684">Source, line 684</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.get_conf">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">get_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.get_conf" title="Link to this definition">¶</a></dt>
+<dd><p>Get the coordinates of the atoms in a conformation of the substructure.</p>
+<p>Parameters with defaults: <code class="docutils literal notranslate"><span class="pre">conf</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">conf</span></code> — The index of the conformation to get the coordinates from.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L520">Source, line 520</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.has_bond">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">has_bond</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.has_bond" title="Link to this definition">¶</a></dt>
+<dd><p>Check if two atoms are connected by a bond.</p>
+<p>2 registered overloads. The signature above represents one declaration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">src</span></code> — The source sub-atom of the bond.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dst</span></code> — The destination sub-atom of the bond.</p></li>
+<li><p>Raises ValueError — If any of the sub-atoms does not belong to the substructure.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L436">Source, line 436</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Substructure.id">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#nuri.core.Substructure.id" title="Link to this definition">¶</a></dt>
+<dd><p>An integral identifier of the substructure. The identifier is mostly for use in the protein residue numbering system.</p>
+<ul class="simple">
+<li><p>Type — int</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L840">Source, line 840</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Substructure.molecule">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">molecule</span></span><a class="headerlink" href="#nuri.core.Substructure.molecule" title="Link to this definition">¶</a></dt>
+<dd><p>The parent molecule of the substructure.</p>
+<ul class="simple">
+<li><p>Type — Molecule</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L307">Source, line 307</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Substructure.name">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#nuri.core.Substructure.name" title="Link to this definition">¶</a></dt>
+<dd><p>A name of the substructure. This is for user convenience and has no effect on the substructure’s behavior.</p>
+<ul class="simple">
+<li><p>Type — str</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L852">Source, line 852</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.neighbor">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">neighbor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">src</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dst</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.neighbor" title="Link to this definition">¶</a></dt>
+<dd><p>Get a neighbor of the substructure.</p>
+<p>2 registered overloads. The signature above represents one declaration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">src</span></code> — The source sub-atom of the neighbor.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">dst</span></code> — The destination sub-atom of the neighbor.</p></li>
+<li><p>Return type — SubNeighbor</p></li>
+<li><p>Raises ValueError — If the underlying bond does not exist, or any of the sub-atoms does not belong to the substructure.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L469">Source, line 469</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.num_atoms">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">num_atoms</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.num_atoms" title="Link to this definition">¶</a></dt>
+<dd><p>The number of atoms in the substructure. Equivalent to len(sub).</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L343">Source, line 343</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.num_bonds">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">num_bonds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.num_bonds" title="Link to this definition">¶</a></dt>
+<dd><p>The number of bonds in the substructure. Equivalent to len(sub.bonds).</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L464">Source, line 464</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.num_confs">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">num_confs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.num_confs" title="Link to this definition">¶</a></dt>
+<dd><p>Get the number of conformations of the substructure.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L557">Source, line 557</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.parent_atoms">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">parent_atoms</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.parent_atoms" title="Link to this definition">¶</a></dt>
+<dd><p>The parent atom indices of the substructure atoms. The indices are guaranteed to be unique and in ascending order.</p>
+<ul class="simple">
+<li><p>Return type — list[int]</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L769">Source, line 769</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.parent_bonds">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">parent_bonds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.parent_bonds" title="Link to this definition">¶</a></dt>
+<dd><p>The parent bond indices of the substructure bonds. The indices are guaranteed to be unique and in ascending order.</p>
+<ul class="simple">
+<li><p>Return type — list[int]</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L785">Source, line 785</a></p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="nuri.core.Substructure.props">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">props</span></span><a class="headerlink" href="#nuri.core.Substructure.props" title="Link to this definition">¶</a></dt>
+<dd><p>A dictionary-like object to store additional properties of the substructure. The keys and values are both strings.</p>
+<ul class="simple">
+<li><p>Type — collections.abc.MutableMapping[str, str]</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L1055">Source, line 1055</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.refresh_bonds">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">refresh_bonds</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.refresh_bonds" title="Link to this definition">¶</a></dt>
+<dd><p>Refresh the bonds of the substructure. All bonds between the atoms of the substructure are removed, and new bonds are added based on the parent molecule.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L635">Source, line 635</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.Substructure.set_conf">
+<span class="sig-prename descclassname"><span class="pre">Substructure.</span></span><span class="sig-name descname"><span class="pre">set_conf</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">coords</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">conf</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.Substructure.set_conf" title="Link to this definition">¶</a></dt>
+<dd><p>Set the coordinates of the atoms in a conformation of the substructure.</p>
+<p>Parameters with defaults: <code class="docutils literal notranslate"><span class="pre">conf</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">coords</span></code> — The coordinates of the atoms in the conformation. Must be convertible to a numpy array of shape (num_atoms, 3).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">conf</span></code> — The index of the conformation to set the coordinates to.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L538">Source, line 538</a></p>
+</dd></dl>
+
+</section>
+<section id="substructurecategory">
+<h2>SubstructureCategory<a class="headerlink" href="#substructurecategory" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.SubstructureCategory">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">SubstructureCategory</span></span><a class="headerlink" href="#nuri.core.SubstructureCategory" title="Link to this definition">¶</a></dt>
+<dd><p>The category of a substructure.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L987">Source, line 987</a></p>
+</dd></dl>
+
+</section>
+<section id="substructurecontainer">
+<h2>SubstructureContainer<a class="headerlink" href="#substructurecontainer" title="Link to this heading">¶</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="nuri.core.SubstructureContainer">
+<em class="property"><span class="pre">class</span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">nuri.core.</span></span><span class="sig-name descname"><span class="pre">SubstructureContainer</span></span><a class="headerlink" href="#nuri.core.SubstructureContainer" title="Link to this definition">¶</a></dt>
+<dd><p>A collection of substructures of a molecule.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L1095">Source, line 1095</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.SubstructureContainer.add">
+<span class="sig-prename descclassname"><span class="pre">SubstructureContainer.</span></span><span class="sig-name descname"><span class="pre">add</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">atoms</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bonds</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cat</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.SubstructureContainer.add" title="Link to this definition">¶</a></dt>
+<dd><p>Add a substructure to the collection and return it.</p>
+<p>Parameters with defaults: <code class="docutils literal notranslate"><span class="pre">atoms</span></code>, <code class="docutils literal notranslate"><span class="pre">bonds</span></code>, <code class="docutils literal notranslate"><span class="pre">cat</span></code></p>
+<p>2 registered overloads. The signature above represents one declaration.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">cat</span></code> — The category of the substructure.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L1147">Source, line 1147</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.SubstructureContainer.append">
+<span class="sig-prename descclassname"><span class="pre">SubstructureContainer.</span></span><span class="sig-name descname"><span class="pre">append</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.SubstructureContainer.append" title="Link to this definition">¶</a></dt>
+<dd><p>Add a substructure to the collection.</p>
+<p>2 registered overloads. The signature above represents one declaration.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L1229">Source, line 1229</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.SubstructureContainer.clear">
+<span class="sig-prename descclassname"><span class="pre">SubstructureContainer.</span></span><span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.SubstructureContainer.clear" title="Link to this definition">¶</a></dt>
+<dd><p>Remove all substructures from the collection. Effectively invalidates all currently existing substructures.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L1309">Source, line 1309</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.SubstructureContainer.insert">
+<span class="sig-prename descclassname"><span class="pre">SubstructureContainer.</span></span><span class="sig-name descname"><span class="pre">insert</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">other</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.SubstructureContainer.insert" title="Link to this definition">¶</a></dt>
+<dd><p>Add a substructure to the collection at the given index. Effectively invalidates all currently existing substructures.</p>
+<p>2 registered overloads. The signature above represents one declaration.</p>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L1259">Source, line 1259</a></p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="nuri.core.SubstructureContainer.pop">
+<span class="sig-prename descclassname"><span class="pre">SubstructureContainer.</span></span><span class="sig-name descname"><span class="pre">pop</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">idx</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#nuri.core.SubstructureContainer.pop" title="Link to this definition">¶</a></dt>
+<dd><p>Remove a substructure from the collection and return it.</p>
+<p>Parameters with defaults: <code class="docutils literal notranslate"><span class="pre">idx</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">idx</span></code> — The index of the substructure to remove. If not given, removes the last substructure.</p></li>
+</ul>
+<p><a class="reference external" href="https://github.com/iitp-ppi/nurikit/blob/8248f98fc316eaabcc4e9d74f8832b97c6463d49/python/src/nuri/core/substructure.cpp#L1124">Source, line 1124</a></p>
+</dd></dl>
+
+</section>
+</section>
+
+        </article>
+      </div>
+      <footer>
+        
+        <div class="related-pages">
+          <a class="next-page" href="nuri.core.geometry.html">
+              <div class="page-info">
+                <div class="context">
+                  <span>Next</span>
+                </div>
+                <div class="title">nuri.core.geometry</div>
+              </div>
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+            </a>
+          <a class="prev-page" href="nuri.html">
+              <svg class="furo-related-icon"><use href="#svg-arrow-right"></use></svg>
+              <div class="page-info">
+                <div class="context">
+                  <span>Previous</span>
+                </div>
+                
+                <div class="title">nuri</div>
+                
+              </div>
+            </a>
+        </div>
+        <div class="bottom-of-page">
+          <div class="left-details">
+            <div class="copyright">
+                Copyright &#169; 2025, PPI.
+            </div>
+            Made with <a href="https://www.sphinx-doc.org/">Sphinx</a> and <a class="muted-link" href="https://pradyunsg.me">@pradyunsg</a>'s
+            
+            <a href="https://github.com/pradyunsg/furo">Furo</a>
+            
+          </div>
+          <div class="right-details">
+            
+          </div>
+        </div>
+        
+      </footer>
+    </div>
+    <aside class="toc-drawer">
+      
+      
+      <div class="toc-sticky toc-scroll">
+        <div class="toc-title-container">
+          <span class="toc-title">
+            On this page
+          </span>
+        </div>
+        <div class="toc-tree-container">
+          <div class="toc-tree">
+            <ul>
+<li><a class="reference internal" href="#">nuri.core</a><ul>
+<li><a class="reference internal" href="#functions">Functions</a><ul>
+<li><a class="reference internal" href="#nuri.core.seed_thread"><code class="docutils literal notranslate"><span class="pre">seed_thread()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#atom">Atom</a><ul>
+<li><a class="reference internal" href="#nuri.core.Atom"><code class="docutils literal notranslate"><span class="pre">Atom</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Atom.count_heavy_neighbors"><code class="docutils literal notranslate"><span class="pre">Atom.count_heavy_neighbors()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Atom.count_hydrogens"><code class="docutils literal notranslate"><span class="pre">Atom.count_hydrogens()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Atom.count_neighbors"><code class="docutils literal notranslate"><span class="pre">Atom.count_neighbors()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Atom.id"><code class="docutils literal notranslate"><span class="pre">Atom.id</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#atomdata">AtomData</a><ul>
+<li><a class="reference internal" href="#nuri.core.AtomData"><code class="docutils literal notranslate"><span class="pre">AtomData</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.AtomData.props"><code class="docutils literal notranslate"><span class="pre">AtomData.props</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#bond">Bond</a><ul>
+<li><a class="reference internal" href="#nuri.core.Bond"><code class="docutils literal notranslate"><span class="pre">Bond</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Bond.id"><code class="docutils literal notranslate"><span class="pre">Bond.id</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Bond.rotate"><code class="docutils literal notranslate"><span class="pre">Bond.rotate()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#bondconfig">BondConfig</a><ul>
+<li><a class="reference internal" href="#nuri.core.BondConfig"><code class="docutils literal notranslate"><span class="pre">BondConfig</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#bonddata">BondData</a><ul>
+<li><a class="reference internal" href="#nuri.core.BondData"><code class="docutils literal notranslate"><span class="pre">BondData</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.BondData.props"><code class="docutils literal notranslate"><span class="pre">BondData.props</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#bondorder">BondOrder</a><ul>
+<li><a class="reference internal" href="#nuri.core.BondOrder"><code class="docutils literal notranslate"><span class="pre">BondOrder</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#chirality">Chirality</a><ul>
+<li><a class="reference internal" href="#nuri.core.Chirality"><code class="docutils literal notranslate"><span class="pre">Chirality</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#element">Element</a><ul>
+<li><a class="reference internal" href="#nuri.core.Element"><code class="docutils literal notranslate"><span class="pre">Element</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Element.atomic_number"><code class="docutils literal notranslate"><span class="pre">Element.atomic_number</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Element.atomic_weight"><code class="docutils literal notranslate"><span class="pre">Element.atomic_weight</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Element.covalent_radius"><code class="docutils literal notranslate"><span class="pre">Element.covalent_radius</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Element.eneg"><code class="docutils literal notranslate"><span class="pre">Element.eneg</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Element.get_isotope"><code class="docutils literal notranslate"><span class="pre">Element.get_isotope()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Element.group"><code class="docutils literal notranslate"><span class="pre">Element.group</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Element.isotopes"><code class="docutils literal notranslate"><span class="pre">Element.isotopes</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Element.major_isotope"><code class="docutils literal notranslate"><span class="pre">Element.major_isotope</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Element.name"><code class="docutils literal notranslate"><span class="pre">Element.name</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Element.period"><code class="docutils literal notranslate"><span class="pre">Element.period</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Element.symbol"><code class="docutils literal notranslate"><span class="pre">Element.symbol</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Element.vdw_radius"><code class="docutils literal notranslate"><span class="pre">Element.vdw_radius</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#hyb">Hyb</a><ul>
+<li><a class="reference internal" href="#nuri.core.Hyb"><code class="docutils literal notranslate"><span class="pre">Hyb</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#isotope">Isotope</a><ul>
+<li><a class="reference internal" href="#nuri.core.Isotope"><code class="docutils literal notranslate"><span class="pre">Isotope</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Isotope.abundance"><code class="docutils literal notranslate"><span class="pre">Isotope.abundance</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Isotope.atomic_weight"><code class="docutils literal notranslate"><span class="pre">Isotope.atomic_weight</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Isotope.element"><code class="docutils literal notranslate"><span class="pre">Isotope.element</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Isotope.mass_number"><code class="docutils literal notranslate"><span class="pre">Isotope.mass_number</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#molecule">Molecule</a><ul>
+<li><a class="reference internal" href="#nuri.core.Molecule"><code class="docutils literal notranslate"><span class="pre">Molecule</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.add_conf"><code class="docutils literal notranslate"><span class="pre">Molecule.add_conf()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.add_from"><code class="docutils literal notranslate"><span class="pre">Molecule.add_from()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.assign_charges"><code class="docutils literal notranslate"><span class="pre">Molecule.assign_charges()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.atom"><code class="docutils literal notranslate"><span class="pre">Molecule.atom()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.bond"><code class="docutils literal notranslate"><span class="pre">Molecule.bond()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.bonds"><code class="docutils literal notranslate"><span class="pre">Molecule.bonds()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.clear"><code class="docutils literal notranslate"><span class="pre">Molecule.clear()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.clear_atoms"><code class="docutils literal notranslate"><span class="pre">Molecule.clear_atoms()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.clear_bonds"><code class="docutils literal notranslate"><span class="pre">Molecule.clear_bonds()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.clear_confs"><code class="docutils literal notranslate"><span class="pre">Molecule.clear_confs()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.conceal_hydrogens"><code class="docutils literal notranslate"><span class="pre">Molecule.conceal_hydrogens()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.conformers"><code class="docutils literal notranslate"><span class="pre">Molecule.conformers()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.del_conf"><code class="docutils literal notranslate"><span class="pre">Molecule.del_conf()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.get_conf"><code class="docutils literal notranslate"><span class="pre">Molecule.get_conf()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.has_bond"><code class="docutils literal notranslate"><span class="pre">Molecule.has_bond()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.mutator"><code class="docutils literal notranslate"><span class="pre">Molecule.mutator()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.name"><code class="docutils literal notranslate"><span class="pre">Molecule.name</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.neighbor"><code class="docutils literal notranslate"><span class="pre">Molecule.neighbor()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.num_atoms"><code class="docutils literal notranslate"><span class="pre">Molecule.num_atoms()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.num_bonds"><code class="docutils literal notranslate"><span class="pre">Molecule.num_bonds()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.num_confs"><code class="docutils literal notranslate"><span class="pre">Molecule.num_confs()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.num_fragments"><code class="docutils literal notranslate"><span class="pre">Molecule.num_fragments()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.num_sssr"><code class="docutils literal notranslate"><span class="pre">Molecule.num_sssr()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.props"><code class="docutils literal notranslate"><span class="pre">Molecule.props</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.reveal_hydrogens"><code class="docutils literal notranslate"><span class="pre">Molecule.reveal_hydrogens()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.sanitize"><code class="docutils literal notranslate"><span class="pre">Molecule.sanitize()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.set_conf"><code class="docutils literal notranslate"><span class="pre">Molecule.set_conf()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.sub"><code class="docutils literal notranslate"><span class="pre">Molecule.sub()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Molecule.subs"><code class="docutils literal notranslate"><span class="pre">Molecule.subs</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#mutator">Mutator</a><ul>
+<li><a class="reference internal" href="#nuri.core.Mutator"><code class="docutils literal notranslate"><span class="pre">Mutator</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Mutator.add_atom"><code class="docutils literal notranslate"><span class="pre">Mutator.add_atom()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Mutator.add_bond"><code class="docutils literal notranslate"><span class="pre">Mutator.add_bond()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Mutator.clear"><code class="docutils literal notranslate"><span class="pre">Mutator.clear()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Mutator.clear_atoms"><code class="docutils literal notranslate"><span class="pre">Mutator.clear_atoms()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Mutator.clear_bonds"><code class="docutils literal notranslate"><span class="pre">Mutator.clear_bonds()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Mutator.mark_atom_erase"><code class="docutils literal notranslate"><span class="pre">Mutator.mark_atom_erase()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Mutator.mark_bond_erase"><code class="docutils literal notranslate"><span class="pre">Mutator.mark_bond_erase()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#neighbor">Neighbor</a><ul>
+<li><a class="reference internal" href="#nuri.core.Neighbor"><code class="docutils literal notranslate"><span class="pre">Neighbor</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Neighbor.bond"><code class="docutils literal notranslate"><span class="pre">Neighbor.bond</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Neighbor.dst"><code class="docutils literal notranslate"><span class="pre">Neighbor.dst</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Neighbor.src"><code class="docutils literal notranslate"><span class="pre">Neighbor.src</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#periodictable">PeriodicTable</a><ul>
+<li><a class="reference internal" href="#nuri.core.PeriodicTable"><code class="docutils literal notranslate"><span class="pre">PeriodicTable</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.PeriodicTable.get"><code class="docutils literal notranslate"><span class="pre">PeriodicTable.get()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#proxysubatom">ProxySubAtom</a><ul>
+<li><a class="reference internal" href="#nuri.core.ProxySubAtom"><code class="docutils literal notranslate"><span class="pre">ProxySubAtom</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#proxysubbond">ProxySubBond</a><ul>
+<li><a class="reference internal" href="#nuri.core.ProxySubBond"><code class="docutils literal notranslate"><span class="pre">ProxySubBond</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#proxysubneighbor">ProxySubNeighbor</a><ul>
+<li><a class="reference internal" href="#nuri.core.ProxySubNeighbor"><code class="docutils literal notranslate"><span class="pre">ProxySubNeighbor</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#proxysubstructure">ProxySubstructure</a><ul>
+<li><a class="reference internal" href="#nuri.core.ProxySubstructure"><code class="docutils literal notranslate"><span class="pre">ProxySubstructure</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.ProxySubstructure.copy"><code class="docutils literal notranslate"><span class="pre">ProxySubstructure.copy()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.ProxySubstructure.props"><code class="docutils literal notranslate"><span class="pre">ProxySubstructure.props</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#subatom">SubAtom</a><ul>
+<li><a class="reference internal" href="#nuri.core.SubAtom"><code class="docutils literal notranslate"><span class="pre">SubAtom</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.SubAtom.as_parent"><code class="docutils literal notranslate"><span class="pre">SubAtom.as_parent()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.SubAtom.id"><code class="docutils literal notranslate"><span class="pre">SubAtom.id</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#subbond">SubBond</a><ul>
+<li><a class="reference internal" href="#nuri.core.SubBond"><code class="docutils literal notranslate"><span class="pre">SubBond</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.SubBond.as_parent"><code class="docutils literal notranslate"><span class="pre">SubBond.as_parent()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.SubBond.id"><code class="docutils literal notranslate"><span class="pre">SubBond.id</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#subneighbor">SubNeighbor</a><ul>
+<li><a class="reference internal" href="#nuri.core.SubNeighbor"><code class="docutils literal notranslate"><span class="pre">SubNeighbor</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.SubNeighbor.as_parent"><code class="docutils literal notranslate"><span class="pre">SubNeighbor.as_parent()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.SubNeighbor.bond"><code class="docutils literal notranslate"><span class="pre">SubNeighbor.bond</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.SubNeighbor.dst"><code class="docutils literal notranslate"><span class="pre">SubNeighbor.dst</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.SubNeighbor.src"><code class="docutils literal notranslate"><span class="pre">SubNeighbor.src</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#substructure">Substructure</a><ul>
+<li><a class="reference internal" href="#nuri.core.Substructure"><code class="docutils literal notranslate"><span class="pre">Substructure</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.add_atoms"><code class="docutils literal notranslate"><span class="pre">Substructure.add_atoms()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.add_bonds"><code class="docutils literal notranslate"><span class="pre">Substructure.add_bonds()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.atom"><code class="docutils literal notranslate"><span class="pre">Substructure.atom()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.bond"><code class="docutils literal notranslate"><span class="pre">Substructure.bond()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.bonds"><code class="docutils literal notranslate"><span class="pre">Substructure.bonds()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.category"><code class="docutils literal notranslate"><span class="pre">Substructure.category</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.clear"><code class="docutils literal notranslate"><span class="pre">Substructure.clear()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.clear_atoms"><code class="docutils literal notranslate"><span class="pre">Substructure.clear_atoms()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.clear_bonds"><code class="docutils literal notranslate"><span class="pre">Substructure.clear_bonds()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.conceal_hydrogens"><code class="docutils literal notranslate"><span class="pre">Substructure.conceal_hydrogens()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.conformers"><code class="docutils literal notranslate"><span class="pre">Substructure.conformers()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.erase_atom"><code class="docutils literal notranslate"><span class="pre">Substructure.erase_atom()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.erase_bond"><code class="docutils literal notranslate"><span class="pre">Substructure.erase_bond()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.get_conf"><code class="docutils literal notranslate"><span class="pre">Substructure.get_conf()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.has_bond"><code class="docutils literal notranslate"><span class="pre">Substructure.has_bond()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.id"><code class="docutils literal notranslate"><span class="pre">Substructure.id</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.molecule"><code class="docutils literal notranslate"><span class="pre">Substructure.molecule</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.name"><code class="docutils literal notranslate"><span class="pre">Substructure.name</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.neighbor"><code class="docutils literal notranslate"><span class="pre">Substructure.neighbor()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.num_atoms"><code class="docutils literal notranslate"><span class="pre">Substructure.num_atoms()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.num_bonds"><code class="docutils literal notranslate"><span class="pre">Substructure.num_bonds()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.num_confs"><code class="docutils literal notranslate"><span class="pre">Substructure.num_confs()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.parent_atoms"><code class="docutils literal notranslate"><span class="pre">Substructure.parent_atoms()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.parent_bonds"><code class="docutils literal notranslate"><span class="pre">Substructure.parent_bonds()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.props"><code class="docutils literal notranslate"><span class="pre">Substructure.props</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.refresh_bonds"><code class="docutils literal notranslate"><span class="pre">Substructure.refresh_bonds()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.Substructure.set_conf"><code class="docutils literal notranslate"><span class="pre">Substructure.set_conf()</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#substructurecategory">SubstructureCategory</a><ul>
+<li><a class="reference internal" href="#nuri.core.SubstructureCategory"><code class="docutils literal notranslate"><span class="pre">SubstructureCategory</span></code></a></li>
+</ul>
+</li>
+<li><a class="reference internal" href="#substructurecontainer">SubstructureContainer</a><ul>
+<li><a class="reference internal" href="#nuri.core.SubstructureContainer"><code class="docutils literal notranslate"><span class="pre">SubstructureContainer</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.SubstructureContainer.add"><code class="docutils literal notranslate"><span class="pre">SubstructureContainer.add()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.SubstructureContainer.append"><code class="docutils literal notranslate"><span class="pre">SubstructureContainer.append()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.SubstructureContainer.clear"><code class="docutils literal notranslate"><span class="pre">SubstructureContainer.clear()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.SubstructureContainer.insert"><code class="docutils literal notranslate"><span class="pre">SubstructureContainer.insert()</span></code></a></li>
+<li><a class="reference internal" href="#nuri.core.SubstructureContainer.pop"><code class="docutils literal notranslate"><span class="pre">SubstructureContainer.pop()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+
+          </div>
+        </div>
+      </div>
+      
+      
+    </aside>
+  </div>
+</div><script src="../../../_static/documentation_options.js?v=47de8214"></script>
+    <script src="../../../_static/doctools.js?v=9bcbadda"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="../../../_static/scripts/furo.js?v=5fa4622c"></script>
+    </body>
+</html>
