@@ -12,3 +12,4 @@ Tools
    DiffAlign/index
    gd_dl/index
    PromptBind/index
+   NuriKit/index
