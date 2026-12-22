@@ -38,6 +38,8 @@ extensions = [
     'nbsphinx'
 ]
 autosummary_generate = True
+# Render the checked-in notebooks without running cells during a docs build.
+nbsphinx_execute = 'never'
 nbsphinx_codecell_lexer = 'none'
 suppress_warnings = ['misc.highlighting_failure']
 
