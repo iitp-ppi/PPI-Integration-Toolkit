@@ -1,18 +1,35 @@
-name: update sphinx documentation
-on: 
+name: Verify and publish Toolkit documentation
+on:
   push:
+    branches: [main]
     paths:
-      - "docs/build/html/**"
+      - "docs/**"
+      - "examples/**"
+      - "scripts/**"
+      - "environment.yml"
+      - "pyproject.toml"
+      - "README.md"
+      - ".github/workflows/update_*.yml"
+  pull_request:
   workflow_dispatch:
+
+permissions:
+  contents: read
+
 jobs:
-  documentation:
+  check:
+    uses: ./.github/workflows/update_sphinx.yml
+  publish:
+    needs: check
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    concurrency: toolkit-pages
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: true
+          persist-credentials: false
       - uses: peaceiris/actions-gh-pages@v4
         with:
           deploy_key: ${{ secrets.GH_TOKEN }}
