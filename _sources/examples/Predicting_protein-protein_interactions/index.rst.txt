@@ -1,4 +1,7 @@
-EGFR-ligand interaction analysis
-==========================================
+Protein–protein complex structure prediction
+============================================
+
 .. toctree::
-    ../examples_ipynb/Protein_Protein_Complex_Structure_Prediction
+   :maxdepth: 4
+
+   ../examples_ipynb/Protein_Protein_Complex_Structure_Prediction
