@@ -31,9 +31,9 @@
 [submodule "backbone/RoseTTAFold2"]
 	path = backbone/RoseTTAFold2
 	url = https://github.com/iitp-ppi/iitp-RF2.git
-[submodule "tool/AlphaSS"]
-	path = tool/AlphaSS
-	url = https://github.com/iitp-ppi/AlphaSS.git
+[submodule "tool/OpenFoldSS"]
+	path = tool/OpenFoldSS
+	url = https://github.com/iitp-ppi/OpenFoldSS.git
 [submodule "tool/MSA_search_pipeline"]
 	path = tool/MSA_search_pipeline
 	url = https://github.com/iitp-ppi/MSA_search_pipeline.git
